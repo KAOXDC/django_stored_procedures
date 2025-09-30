@@ -1,0 +1,152 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Tienda API (Django + DRF + SPs MySQL)",
+  "dateExported": "2025-09-30T07:12:17Z",
+  "version": "1.2",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "c52a3457-fa8c-45f3-93bb-fe52bceed30e",
+      "colId": "productos",
+      "name": "Productos - Listar",
+      "method": "GET",
+      "url": "{{baseUrl}}/api/productos/",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "status",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "cf9dda26-686d-49f9-9144-49c9932947cc",
+      "colId": "productos",
+      "name": "Productos - Crear",
+      "method": "POST",
+      "url": "{{baseUrl}}/api/productos/",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": {
+          "sku": "ABC-001",
+          "nombre": "Mouse óptico",
+          "descripcion": "1200 dpi",
+          "precio": 45000.0,
+          "stock": 20,
+          "imagen_url": "https://example.com/mouse.jpg",
+          "marca_id": 1,
+          "categoria_ids": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "_id": "23bc9ba4-ed32-440b-827e-3b61b4ba99a8",
+      "colId": "productos",
+      "name": "Productos - Obtener por ID",
+      "method": "GET",
+      "url": "{{baseUrl}}/api/productos/{producto_id}/",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "8b21778a-68eb-4f24-9051-a99ea63c0d15",
+      "colId": "productos",
+      "name": "Productos - Actualizar",
+      "method": "PUT",
+      "url": "{{baseUrl}}/api/productos/{producto_id}/",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": {
+          "sku": "ABC-001",
+          "nombre": "Mouse óptico PRO",
+          "descripcion": "1600 dpi",
+          "precio": 52000.0,
+          "stock": 25,
+          "imagen_url": "https://example.com/mouse-pro.jpg",
+          "marca_id": 1,
+          "categoria_ids": [
+            2
+          ]
+        }
+      }
+    },
+    {
+      "_id": "c15fa859-7aee-4828-a2df-b291db15762c",
+      "colId": "productos",
+      "name": "Productos - Borrar",
+      "method": "DELETE",
+      "url": "{{baseUrl}}/api/productos/{producto_id}/",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "99b35fb5-a102-4f21-b0d5-ba52ec47c58a",
+      "colId": "productos",
+      "name": "Productos - Validación precio <= 0 (debe fallar)",
+      "method": "POST",
+      "url": "{{baseUrl}}/api/productos/",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": {
+          "sku": "ERR-001",
+          "nombre": "Error Price",
+          "descripcion": "Debe fallar por precio",
+          "precio": 0,
+          "stock": 1,
+          "imagen_url": null,
+          "marca_id": 1,
+          "categoria_ids": [
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

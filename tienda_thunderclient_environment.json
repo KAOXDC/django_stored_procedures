@@ -1,0 +1,16 @@
+{
+  "client": "Thunder Client",
+  "environmentName": "Tienda Local",
+  "dateExported": "2025-09-30T07:12:17Z",
+  "version": "1.2",
+  "variables": [
+    {
+      "name": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "name": "producto_id",
+      "value": ""
+    }
+  ]
+}
